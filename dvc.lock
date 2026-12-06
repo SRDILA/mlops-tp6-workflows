@@ -5,8 +5,8 @@ stages:
     deps:
     - path: data/transactions.csv
       hash: md5
-      md5: 6203c87193e8cda3ca48b453c49dbca0
-      size: 80901
+      md5: 4979f8c49faba1e1f63196b880815820
+      size: 113403
     - path: src/preparer.py
       hash: md5
       md5: 5318c7d20f14261ad6027b3e62b6faa0
@@ -18,19 +18,19 @@ stages:
     outs:
     - path: data/prepare/test.csv
       hash: md5
-      md5: 122853821ed3c1d9696f49a91fb89cb6
-      size: 20275
+      md5: 9248f36f884983bae09734d5e9fa4afc
+      size: 28440
     - path: data/prepare/train.csv
       hash: md5
-      md5: 87ad820ee8fa3afa83f2b58186a70ed8
-      size: 60666
+      md5: 372147b3f3d44c367c72237196f504fd
+      size: 85003
   entrainer:
     cmd: python src/entrainer.py
     deps:
     - path: data/prepare/train.csv
       hash: md5
-      md5: 87ad820ee8fa3afa83f2b58186a70ed8
-      size: 60666
+      md5: 372147b3f3d44c367c72237196f504fd
+      size: 85003
     - path: src/entrainer.py
       hash: md5
       md5: ab3f0b25a705921b0689d9675713c509
@@ -43,19 +43,19 @@ stages:
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: e909b79064fd82cd82e7731c84fc91b3
-      size: 8145273
+      md5: 54eac7e21585c339ecfa498f50cddd8e
+      size: 11316953
   evaluer:
     cmd: python src/evaluer.py
     deps:
     - path: data/prepare/test.csv
       hash: md5
-      md5: 122853821ed3c1d9696f49a91fb89cb6
-      size: 20275
+      md5: 9248f36f884983bae09734d5e9fa4afc
+      size: 28440
     - path: models/model.pkl
       hash: md5
-      md5: e909b79064fd82cd82e7731c84fc91b3
-      size: 8145273
+      md5: 54eac7e21585c339ecfa498f50cddd8e
+      size: 11316953
     - path: src/evaluer.py
       hash: md5
       md5: 6f64622de31a48df88562e7ac43d40b3
@@ -63,9 +63,9 @@ stages:
     outs:
     - path: reports/confusion.png
       hash: md5
-      md5: c543c3d8e8d9cd971cc1eb53fc2e4dda
-      size: 14108
+      md5: da97dbf34871620c8fc95338132bf120
+      size: 16469
     - path: reports/metrics.json
       hash: md5
-      md5: 57075023526c454eb2e9b614e460c005
+      md5: ac489100e2e656999316013d26c7a480
       size: 61
